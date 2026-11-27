@@ -1,0 +1,49 @@
+# Render Blueprint: two environments, each one web service that serves the API and the built web app together.
+#   edustats-prod  <- branch master   (production)
+#   edustats-dev   <- branch dev      (testing before release)
+# Create both with: Render dashboard > New > Blueprint > pick this repo. Values marked sync:false are asked for once
+# in the dashboard (secrets are never kept in git). Use a different MongoDB database for each environment.
+services:
+  - type: web
+    name: edustats-prod
+    runtime: node
+    branch: master
+    plan: free
+    buildCommand: npm ci --include=dev --prefix client && npm run build --prefix client && npm ci --include=dev --prefix server && npm run build --prefix server
+    startCommand: node server/dist/server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass # deploy only after the GitHub CI checks pass
+    envVars: &env
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: APP_NAME
+        value: EduStats
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false # this service's own URL, e.g. https://edustats-prod.onrender.com
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CREDENTIAL_ENCRYPTION_KEY
+        sync: false # 64 hex characters; see server/.env.example
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+
+  - type: web
+    name: edustats-dev
+    runtime: node
+    branch: dev
+    plan: free
+    buildCommand: npm ci --include=dev --prefix client && npm run build --prefix client && npm ci --include=dev --prefix server && npm run build --prefix server
+    startCommand: node server/dist/server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars: *env

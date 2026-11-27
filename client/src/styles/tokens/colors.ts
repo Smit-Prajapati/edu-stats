@@ -1,0 +1,76 @@
+/** Raw palette. Components never import this: they use semantic colours from the theme. */
+export const palette = {
+  white: '#ffffff',
+  black: '#000000',
+  grey: {
+    50: '#f8f8f8',
+    100: '#f5f5f5',
+    200: '#eaeaea',
+    300: '#d8d8d8',
+    400: '#bbbbbb',
+    500: '#888888',
+    700: '#666666',
+    800: '#343434',
+  },
+  dark: {
+    bg: '#121214',
+    surfaceAlt: '#18181a',
+    surface: '#1e1e20',
+    surfaceSunken: '#2a2a2d',
+    border: '#333336',
+    borderStrong: '#444448',
+    textFaint: '#66666b',
+    textMuted: '#9a9aa0',
+    textSoft: '#bdbdc2',
+    text: '#ececee',
+  },
+  /** Brand accent: warm yellow with dark ink drawn on top of it. */
+  accent: {
+    base: '#fcd64d',
+    strong: '#f2b705',
+    tint: '#fef6d8',
+    tintDark: '#3d3416',
+    ink: '#1c1707',
+    textOnLight: '#7a5a00',
+  },
+  danger: { light: '#e5484d', dark: '#ff6369' },
+  success: { light: '#30a46c', dark: '#3dd68c' },
+  warning: { light: '#b37900', dark: '#ffc95c' },
+  info: { light: '#0a8cf0', dark: '#4dabff' },
+  /** Identity colours for stat cards: pink, yellow, blue, green. */
+  variants: {
+    light: [
+      { bg: '#ffcacb', ink: '#a94b4b' },
+      { bg: '#ffecc6', ink: '#8a5d00' },
+      { bg: '#e3e7ff', ink: '#3f4a8f' },
+      { bg: '#d6f5e5', ink: '#1f7a4f' },
+    ],
+    dark: [
+      { bg: '#4a2b2c', ink: '#ff9fa0' },
+      { bg: '#4a3b1a', ink: '#ffc95c' },
+      { bg: '#262b4a', ink: '#9aa6ff' },
+      { bg: '#1d3d2e', ink: '#7be0ac' },
+    ],
+  },
+  /** The smartboard's own scene: black with a faint grid and one colour, gold (cream), faded at the edges. Used by `boardTheme` only. */
+  board: {
+    bg: '#000000',
+    surfaceAlt: '#0c0c0c',
+    surface: '#151515',
+    surfaceSunken: '#1f1f1f',
+    border: '#2a2a2a',
+    borderStrong: '#444444',
+    text: '#ffffff',
+    textSoft: '#e1e1e1',
+    textMuted: '#a0a0a0',
+    textFaint: '#828282',
+    glow: '#ffe0a6',
+    goldDim: '#b89a62',
+    deep: '#7a6238',
+    gold: '#ffe0a6',
+    goldStrong: '#ffd54b',
+    goldInk: '#1a1200',
+    /** Medal colours for the first three places: three shades of the same gold. */
+    medals: { 1: '#ffe0a6', 2: '#cdb98f', 3: '#a68a5b' },
+  },
+} as const;
