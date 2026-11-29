@@ -38,6 +38,8 @@ export function createApp() {
           ...helmet.contentSecurityPolicy.getDefaultDirectives(),
           // Student photos are served from Cloudinary.
           'img-src': ["'self'", 'data:', 'blob:', 'https://res.cloudinary.com'],
+          // Photos are uploaded from the browser straight to Cloudinary.
+          'connect-src': ["'self'", 'https://api.cloudinary.com'],
         },
       },
     }),
