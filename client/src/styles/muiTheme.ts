@@ -29,7 +29,7 @@ export function createMuiTheme(app: AppTheme) {
     spacing: (n: number) => spacing[n as keyof typeof spacing] ?? `${n * 0.25}rem`,
     breakpoints: { values: { xs: 0, sm: breakpoints.sm, md: breakpoints.md, lg: breakpoints.lg, xl: breakpoints.xl } },
     shape: { borderRadius: parseInt(radius.sm, 10) },
-    zIndex: { appBar: app.zIndex.topbar, modal: app.zIndex.modal, snackbar: app.zIndex.toast, tooltip: app.zIndex.toast + 100 },
+    zIndex: { appBar: app.zIndex.topbar, drawer: app.zIndex.overlay, modal: app.zIndex.modal, snackbar: app.zIndex.toast, tooltip: app.zIndex.toast + 100 },
     transitions: {
       duration: { enteringScreen: motionTokens.enterMs, leavingScreen: motionTokens.exitMs },
       easing: { easeOut: motionTokens.easeOut, easeIn: motionTokens.easeIn },
